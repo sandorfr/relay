@@ -22,6 +22,7 @@ export type Direction = 'forward' | 'backward';
 export type LoadMoreFn<TQuery extends OperationType> = (
     count: number,
     options?: {
+        metadata?: { readonly [key: string]: unknown } | undefined;
         onComplete?: ((arg: Error | null) => void) | undefined;
         UNSTABLE_extraVariables?: Partial<VariablesOf<TQuery>> | undefined;
     },
